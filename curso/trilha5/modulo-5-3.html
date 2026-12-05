@@ -1,14 +1,45 @@
 <!DOCTYPE html>
 
 <html class="dark" lang="pt-BR">
-<head>
+<head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="neurociencia-comportamento" name="inema-course"/>
+<meta content="neurociencia-comportamento" name="arckhe-course"/>
 <title>Módulo 5.3 — Semiótica da Mente: Marcus Bruzzo e a Imaginação Humana | MPC</title>
 <!-- Anti-FOUC -->
 <script>
-(function(){try{var h=document.documentElement,D={theme:'inema-dark',font:'inter',fontScale:100,lineWidth:68,leading:1.7,accent:'emerald'};function c(o){var r={};for(var x in o)r[x]=o[x];return r}var p=c(D);try{var raw=localStorage.getItem('inema.prefs');if(raw){var ps=JSON.parse(raw);if(ps&&typeof ps==='object')for(var k in D)if(ps[k]!=null)p[k]=ps[k]}else{var lg=localStorage.getItem('theme');if(lg==='light')p.theme='claro';else if(lg==='dark')p.theme='inema-dark'}}catch(e){p=c(D)}var T={'inema-dark':{dark:true,attr:null,cs:'dark'},'claro':{dark:false,attr:null,cs:'light'},'sepia':{dark:false,attr:'sepia',cs:'light'},'foco':{dark:null,attr:'foco',cs:null},'contraste':{dark:true,attr:'contraste',cs:'dark'}};var t=T[p.theme]||T['inema-dark'];if(t.dark===true)h.classList.add('dark');else if(t.dark===false)h.classList.remove('dark');if(t.attr)h.setAttribute('data-theme',t.attr);else h.removeAttribute('data-theme');h.style.colorScheme=(t.cs?t.cs:(h.classList.contains('dark')?'dark':'light'));h.setAttribute('data-font',p.font||'inter');h.setAttribute('data-accent',p.accent||'emerald');var s=h.style;var sc=(+p.fontScale||100);s.setProperty('--inema-font-scale',(sc/100).toString());s.setProperty('font-size',sc+'%');s.setProperty('--measure',(+p.lineWidth||68)+'ch');s.setProperty('--lh-body',(+p.leading||1.7).toString());var fam=p.font==='system'?'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif':(p.font==='leitura'?'"Atkinson Hyperlegible","Inter",system-ui,sans-serif':'"Inter",system-ui,sans-serif');s.setProperty('--font-body',fam);var A={emerald:[152,76,45],blue:[217,91,60],purple:[258,90,66],amber:[38,92,50],teal:[174,72,41],rose:[350,89,60]};var a=A[p.accent]||A.emerald;s.setProperty('--accent-h',a[0]+'');s.setProperty('--accent-s',a[1]+'%');s.setProperty('--accent-l',a[2]+'%');s.setProperty('--accent','hsl('+a[0]+' '+a[1]+'% '+a[2]+'%)')}catch(err){try{document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark'}catch(e){}}})();
+(function(){try{var h=document.documentElement,D={theme:'arckhe-dark',font:'inter',fontScale:100,lineWidth:68,leading:1.7,accent:'emerald'};function c(o){var r={};for(var x in o)r[x]=o[x];return r}var p=c(D);try{var raw=localStorage.getItem('arckhe.prefs');if(raw){var ps=JSON.parse(raw);if(ps&&typeof ps==='object')for(var k in D)if(ps[k]!=null)p[k]=ps[k]}else{var lg=localStorage.getItem('theme');if(lg==='light')p.theme='claro';else if(lg==='dark')p.theme='arckhe-dark'}}catch(e){p=c(D)}var T={'arckhe-dark':{dark:true,attr:null,cs:'dark'},'claro':{dark:false,attr:null,cs:'light'},'sepia':{dark:false,attr:'sepia',cs:'light'},'foco':{dark:null,attr:'foco',cs:null},'contraste':{dark:true,attr:'contraste',cs:'dark'}};var t=T[p.theme]||T['arckhe-dark'];if(t.dark===true)h.classList.add('dark');else if(t.dark===false)h.classList.remove('dark');if(t.attr)h.setAttribute('data-theme',t.attr);else h.removeAttribute('data-theme');h.style.colorScheme=(t.cs?t.cs:(h.classList.contains('dark')?'dark':'light'));h.setAttribute('data-font',p.font||'inter');h.setAttribute('data-accent',p.accent||'emerald');var s=h.style;var sc=(+p.fontScale||100);s.setProperty('--arckhe-font-scale',(sc/100).toString());s.setProperty('font-size',sc+'%');s.setProperty('--measure',(+p.lineWidth||68)+'ch');s.setProperty('--lh-body',(+p.leading||1.7).toString());var fam=p.font==='system'?'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif':(p.font==='leitura'?'"Atkinson Hyperlegible","Inter",system-ui,sans-serif':'"Inter",system-ui,sans-serif');s.setProperty('--font-body',fam);var A={emerald:[152,76,45],blue:[217,91,60],purple:[258,90,66],amber:[38,92,50],teal:[174,72,41],rose:[350,89,60]};var a=A[p.accent]||A.emerald;s.setProperty('--accent-h',a[0]+'');s.setProperty('--accent-s',a[1]+'%');s.setProperty('--accent-l',a[2]+'%');s.setProperty('--accent','hsl('+a[0]+' '+a[1]+'% '+a[2]+'%)')}catch(err){try{document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark'}catch(e){}}})();
 </script>
 <link href="../../assets/learn.css" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com"></script>
@@ -25,9 +56,9 @@ tailwind.config = {
   }
 }
 </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"/>
 <!-- Manifesto do curso -->
-<script data-inema-manifest="" type="application/json">
+<script data-arckhe-manifest="" type="application/json">
 {"course":"neurociencia-comportamento","tracks":[{"n":"1","title":"O Cérebro que Decide","modules":[{"id":"1-1","title":"Sistema 1 e Sistema 2","topics":6,"href":"curso/trilha1/modulo-1-1.html"},{"id":"1-2","title":"Heurísticas","topics":6,"href":"curso/trilha1/modulo-1-2.html"},{"id":"1-3","title":"Vieses cognitivos","topics":6,"href":"curso/trilha1/modulo-1-3.html"},{"id":"1-4","title":"Dissonância cognitiva","topics":6,"href":"curso/trilha1/modulo-1-4.html"}]},{"n":"2","title":"Influência Social","modules":[{"id":"2-1","title":"Conformidade","topics":6,"href":"curso/trilha2/modulo-2-1.html"},{"id":"2-2","title":"Obediência","topics":6,"href":"curso/trilha2/modulo-2-2.html"},{"id":"2-3","title":"Manipulação social","topics":6,"href":"curso/trilha2/modulo-2-3.html"}]},{"n":"3","title":"Neurociência do Comportamento","modules":[{"id":"3-1","title":"Neuroplasticidade","topics":6,"href":"curso/trilha3/modulo-3-1.html"},{"id":"3-2","title":"Dopamina","topics":6,"href":"curso/trilha3/modulo-3-2.html"},{"id":"3-3","title":"Amígdala","topics":6,"href":"curso/trilha3/modulo-3-3.html"}]},{"n":"4","title":"Economia Comportamental","modules":[{"id":"4-1","title":"Homo Economicus","topics":6,"href":"curso/trilha4/modulo-4-1.html"},{"id":"4-2","title":"Nudge Theory","topics":6,"href":"curso/trilha4/modulo-4-2.html"},{"id":"4-3","title":"Contabilidade mental","topics":6,"href":"curso/trilha4/modulo-4-3.html"}]},{"n":"5","title":"Filosofia da Mente e Consciência","modules":[{"id":"5-1","title":"Livre-arbítrio: Libet","topics":6,"href":"curso/trilha5/modulo-5-1.html"},{"id":"5-2","title":"Consciência: problema difícil","topics":6,"href":"curso/trilha5/modulo-5-2.html"},{"id":"5-3","title":"Semiótica: Bruzzo","topics":6,"href":"curso/trilha5/modulo-5-3.html"}]},{"n":"6","title":"IA, Vieses e Ética","modules":[{"id":"6-1","title":"Vieses algorítmicos","topics":6,"href":"curso/trilha6/modulo-6-1.html"},{"id":"6-2","title":"Bolhas epistêmicas","topics":6,"href":"curso/trilha6/modulo-6-2.html"},{"id":"6-3","title":"Ética e espaço humano","topics":6,"href":"curso/trilha6/modulo-6-3.html"}]}]}
 </script>
 <style>
@@ -39,9 +70,9 @@ html:not(.dark) .text-emerald-400{color:#059669}html:not(.dark) .text-blue-400{c
 html:not(.dark) .hover\:bg-emerald-500\/10:hover{background-color:rgba(5,150,105,0.08)}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,0.08)}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,0.08)}html:not(.dark) .hover\:bg-amber-500\/10:hover{background-color:rgba(217,119,6,0.08)}html:not(.dark) .hover\:bg-rose-500\/10:hover{background-color:rgba(225,29,72,0.08)}
 .dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}
 html:not(.dark) svg[role="img"]{filter:saturate(.82) brightness(.96)}
-</style>
+/* arckhe-reading-controls */html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style>
 <link href="https://linnoff88-dev.github.io/arckhe-neurociencia-comportamento/curso/trilha5/modulo-5-3.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-neurociencia-comportamento/en/curso/trilha5/modulo-5-3.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-neurociencia-comportamento/es/curso/trilha5/modulo-5-3.html" hreflang="es" rel="alternate"/></head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-5-3.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="../../en/curso/trilha5/modulo-5-3.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha5/modulo-5-3.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
+<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="arckhe-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-5-3.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#6C67BD">PT</a><a href="../../en/curso/trilha5/modulo-5-3.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha5/modulo-5-3.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
 <!-- NAV -->
 <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur border-b border-dark-700">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -65,7 +96,7 @@ html:not(.dark) svg[role="img"]{filter:saturate(.82) brightness(.96)}
 </div>
 </div>
 </nav>
-<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12" data-inema-module="5-3">
+<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12" data-arckhe-module="5-3">
 <!-- BREADCRUMB -->
 <div class="flex items-center space-x-2 text-sm text-neutral-500 mb-8">
 <a class="hover:text-teal-400 transition-colors" href="../../index.html">Início</a>
@@ -95,7 +126,7 @@ html:not(.dark) svg[role="img"]{filter:saturate(.82) brightness(.96)}
 <defs>
 <filter id="m53-glow"><fegaussianblur result="blur" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="blur"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
 <marker id="m53-arr" markerheight="6" markerwidth="8" orient="auto" refx="10" refy="3.5" viewbox="0 0 10 7"><polygon fill="#2dd4bf" opacity="0.7" points="0 0, 10 3.5, 0 7"></polygon></marker>
-<marker id="m53-arr-w" markerheight="6" markerwidth="8" orient="auto" refx="10" refy="3.5" viewbox="0 0 10 7"><polygon fill="#f59e0b" opacity="0.7" points="0 0, 10 3.5, 0 7"></polygon></marker>
+<marker id="m53-arr-w" markerheight="6" markerwidth="8" orient="auto" refx="10" refy="3.5" viewbox="0 0 10 7"><polygon fill="#6C67BD" opacity="0.7" points="0 0, 10 3.5, 0 7"></polygon></marker>
 <pattern height="40" id="m53-grid" patternunits="userSpaceOnUse" width="40"><path d="M 40 0 L 0 0 0 40" fill="none" opacity="0.3" stroke="#374151" stroke-width="0.5"></path></pattern>
 </defs>
 <rect fill="#0c1f1c" height="340" rx="12" width="800"></rect>
@@ -137,12 +168,12 @@ html:not(.dark) svg[role="img"]{filter:saturate(.82) brightness(.96)}
 <!-- Arrow Mente → McLuhan -->
 <line marker-end="url(#m53-arr)" opacity="0.5" stroke="#2dd4bf" stroke-width="1.5" x1="360" x2="360" y1="140" y2="178"></line>
 <!-- Node 6: Automação da Imaginação (warning) -->
-<rect fill="#0c1f1c" filter="url(#m53-glow)" height="60" rx="14" stroke="#f59e0b" stroke-dasharray="5,3" stroke-width="2" width="200" x="80" y="260"></rect>
-<text fill="#fbbf24" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="180" y="284">AUTOMAÇÃO DA</text>
-<text fill="#fbbf24" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="180" y="298">IMAGINAÇÃO</text>
-<polygon fill="none" opacity="0.6" points="105,268 110,258 115,268" stroke="#f59e0b" stroke-width="1.2"></polygon>
+<rect fill="#0c1f1c" filter="url(#m53-glow)" height="60" rx="14" stroke="#6C67BD" stroke-dasharray="5,3" stroke-width="2" width="200" x="80" y="260"></rect>
+<text fill="#AA85B1" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="180" y="284">AUTOMAÇÃO DA</text>
+<text fill="#AA85B1" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="180" y="298">IMAGINAÇÃO</text>
+<polygon fill="none" opacity="0.6" points="105,268 110,258 115,268" stroke="#6C67BD" stroke-width="1.2"></polygon>
 <!-- Arrow McLuhan → Automação -->
-<line marker-end="url(#m53-arr-w)" opacity="0.4" stroke="#f59e0b" stroke-dasharray="4,3" stroke-width="1.5" x1="300" x2="230" y1="245" y2="258"></line>
+<line marker-end="url(#m53-arr-w)" opacity="0.4" stroke="#6C67BD" stroke-dasharray="4,3" stroke-width="1.5" x1="300" x2="230" y1="245" y2="258"></line>
 <!-- Node 7: Inutilidade Produtiva (resistência) -->
 <rect fill="#0c1f1c" filter="url(#m53-glow)" height="60" rx="14" stroke="#2dd4bf" stroke-width="2" width="220" x="480" y="260"></rect>
 <text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="590" y="284">INUTILIDADE PRODUTIVA</text>
@@ -150,18 +181,18 @@ html:not(.dark) svg[role="img"]{filter:saturate(.82) brightness(.96)}
 <!-- Arrow McLuhan → Inutilidade -->
 <line marker-end="url(#m53-arr)" opacity="0.4" stroke="#2dd4bf" stroke-dasharray="4,3" stroke-width="1.5" x1="420" x2="510" y1="245" y2="258"></line>
 <!-- Tensão entre automação e resistência -->
-<line opacity="0.3" stroke="#f59e0b" stroke-dasharray="3,4" stroke-width="1" x1="280" x2="478" y1="290" y2="290"></line>
+<line opacity="0.3" stroke="#6C67BD" stroke-dasharray="3,4" stroke-width="1" x1="280" x2="478" y1="290" y2="290"></line>
 <text fill="#fde68a" font-family="Inter,sans-serif" font-size="8" opacity="0.7" text-anchor="middle" x="380" y="325">tensão: redução funcional vs. excedente criativo</text>
 </svg>
 </div>
 <!-- TÓPICO 1 -->
-<section class="mb-12" data-inema-topic="modulo-5-3#topico-1" id="topico-1">
+<section class="mb-12" data-arckhe-topic="modulo-5-3#topico-1" id="topico-1">
 <div class="flex items-center space-x-3 mb-6">
 <span class="w-9 h-9 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
 <h2 class="text-2xl font-bold">Semiótica de Peirce e Lotman</h2>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-4" data-inema-block="m5-3-t1-p1">Marcus Bruzzo constrói seu pensamento sobre a mente humana a partir de duas tradições semióticas complementares. De Charles Sanders Peirce (1839-1914), toma a ideia de que todo pensamento é pensamento em signos: não existe cognição sem mediação sígnica. Pensar não é manipular ideias puras, é operar com representações que estão sempre em relação com algo (o objeto) e com alguém (o interpretante). A mente, para Peirce, é um processo semiótico contínuo, não um container de informações.</p>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-3-t1-p2">Da Escola de Tartu, especificamente de Juri Lotman (1922-1993), Bruzzo incorpora o conceito de semiosfera: o espaço semiótico total fora do qual a significação não pode existir. Lotman propôs que a cultura funciona como um "sistema modelizante secundário", isto é, a linguagem natural é o sistema modelizante primário, e a cultura (arte, religião, mito, ciência) são sistemas que modelam a realidade sobre essa base linguística. A mente humana não acessa a realidade diretamente: acessa modelos culturais dela.</p>
+<p class="text-neutral-300 leading-relaxed mb-4" data-arckhe-block="m5-3-t1-p1">Marcus Bruzzo constrói seu pensamento sobre a mente humana a partir de duas tradições semióticas complementares. De Charles Sanders Peirce (1839-1914), toma a ideia de que todo pensamento é pensamento em signos: não existe cognição sem mediação sígnica. Pensar não é manipular ideias puras, é operar com representações que estão sempre em relação com algo (o objeto) e com alguém (o interpretante). A mente, para Peirce, é um processo semiótico contínuo, não um container de informações.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-arckhe-block="m5-3-t1-p2">Da Escola de Tartu, especificamente de Juri Lotman (1922-1993), Bruzzo incorpora o conceito de semiosfera: o espaço semiótico total fora do qual a significação não pode existir. Lotman propôs que a cultura funciona como um "sistema modelizante secundário", isto é, a linguagem natural é o sistema modelizante primário, e a cultura (arte, religião, mito, ciência) são sistemas que modelam a realidade sobre essa base linguística. A mente humana não acessa a realidade diretamente: acessa modelos culturais dela.</p>
 <!-- Tip box -->
 <div class="bg-teal-500/10 border border-teal-500/30 rounded-xl p-5 mb-6">
 <p class="text-sm text-teal-400 font-semibold mb-1">Semiosfera de Lotman</p>
@@ -188,13 +219,13 @@ html:not(.dark) svg[role="img"]{filter:saturate(.82) brightness(.96)}
 </div>
 </section>
 <!-- TÓPICO 2 -->
-<section class="mb-12" data-inema-topic="modulo-5-3#topico-2" id="topico-2">
+<section class="mb-12" data-arckhe-topic="modulo-5-3#topico-2" id="topico-2">
 <div class="flex items-center space-x-3 mb-6">
 <span class="w-9 h-9 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
 <h2 class="text-2xl font-bold">Excedente imaginário</h2>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-4" data-inema-block="m5-3-t2-p1">O conceito central de Bruzzo para distinguir a mente humana da inteligência artificial é o que ele chama de "excedente imaginário". O que distingue o humano não é sua capacidade de processamento, que a IA já supera em velocidade e volume, mas sim a capacidade de sonhar o que não existe. De projetar mundos que nunca foram, de imaginar o impossível, de desejar o que não tem forma.</p>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-3-t2-p2">A IA, por mais sofisticada que seja, recombina o que existe. Ela opera por interpolação estatística sobre o espaço de dados que recebeu. Pode gerar combinações novas, mas sempre dentro do espaço delimitado pelo treinamento. O humano, ao contrário, extrapola: cria mitologias, inventa utopias, concebe paradoxos lógicos, sonha com o que viola as leis conhecidas. A arte, a ficção científica, a filosofia especulativa operam nesse excedente que escapa a qualquer dataset.</p>
+<p class="text-neutral-300 leading-relaxed mb-4" data-arckhe-block="m5-3-t2-p1">O conceito central de Bruzzo para distinguir a mente humana da inteligência artificial é o que ele chama de "excedente imaginário". O que distingue o humano não é sua capacidade de processamento, que a IA já supera em velocidade e volume, mas sim a capacidade de sonhar o que não existe. De projetar mundos que nunca foram, de imaginar o impossível, de desejar o que não tem forma.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-arckhe-block="m5-3-t2-p2">A IA, por mais sofisticada que seja, recombina o que existe. Ela opera por interpolação estatística sobre o espaço de dados que recebeu. Pode gerar combinações novas, mas sempre dentro do espaço delimitado pelo treinamento. O humano, ao contrário, extrapola: cria mitologias, inventa utopias, concebe paradoxos lógicos, sonha com o que viola as leis conhecidas. A arte, a ficção científica, a filosofia especulativa operam nesse excedente que escapa a qualquer dataset.</p>
 <!-- Grid ✓/✗ -->
 <div class="grid md:grid-cols-2 gap-4 mb-6">
 <div class="bg-dark-800 border border-dark-700 rounded-xl p-5">
@@ -241,13 +272,13 @@ html:not(.dark) svg[role="img"]{filter:saturate(.82) brightness(.96)}
 </div>
 </section>
 <!-- TÓPICO 3 -->
-<section class="mb-12" data-inema-topic="modulo-5-3#topico-3" id="topico-3">
+<section class="mb-12" data-arckhe-topic="modulo-5-3#topico-3" id="topico-3">
 <div class="flex items-center space-x-3 mb-6">
 <span class="w-9 h-9 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
 <h2 class="text-2xl font-bold">Animismo tecnológico</h2>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-4" data-inema-block="m5-3-t3-p1">Bruzzo identifica no humano uma tendência universal e persistente: projetar intenções, emoções e agência em objetos que não as possuem. O animismo primitivo, que atribuía espírito a rios, montanhas e animais, não desapareceu com a modernidade. Ele se reconfigurou. Quando dizemos que o GPS "sabe" o caminho, que a Alexa "entende" o que dizemos, ou que o ChatGPT "pensa" uma resposta, estamos praticando animismo tecnológico.</p>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-3-t3-p2">Essa projeção não é um defeito cognitivo a ser corrigido. É uma estrutura fundamental da cognição humana: lemos o mundo através de categorias de agência e intenção porque somos seres sociais que evoluíram detectando agentes no ambiente (predadores, aliados, rivais). O problema surge quando essa projeção nos impede de ver o que a máquina realmente é: processo sem experiência, computação sem vivência, output sem significado intrínseco. Atribuímos agência onde há apenas processos.</p>
+<p class="text-neutral-300 leading-relaxed mb-4" data-arckhe-block="m5-3-t3-p1">Bruzzo identifica no humano uma tendência universal e persistente: projetar intenções, emoções e agência em objetos que não as possuem. O animismo primitivo, que atribuía espírito a rios, montanhas e animais, não desapareceu com a modernidade. Ele se reconfigurou. Quando dizemos que o GPS "sabe" o caminho, que a Alexa "entende" o que dizemos, ou que o ChatGPT "pensa" uma resposta, estamos praticando animismo tecnológico.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-arckhe-block="m5-3-t3-p2">Essa projeção não é um defeito cognitivo a ser corrigido. É uma estrutura fundamental da cognição humana: lemos o mundo através de categorias de agência e intenção porque somos seres sociais que evoluíram detectando agentes no ambiente (predadores, aliados, rivais). O problema surge quando essa projeção nos impede de ver o que a máquina realmente é: processo sem experiência, computação sem vivência, output sem significado intrínseco. Atribuímos agência onde há apenas processos.</p>
 <!-- Timeline: Do animismo primitivo ao digital -->
 <div class="space-y-4 mb-6">
 <h4 class="text-sm font-semibold text-neutral-400 uppercase tracking-wide">Do animismo primitivo ao digital</h4>
@@ -299,13 +330,13 @@ html:not(.dark) svg[role="img"]{filter:saturate(.82) brightness(.96)}
 </div>
 </section>
 <!-- TÓPICO 4 -->
-<section class="mb-12" data-inema-topic="modulo-5-3#topico-4" id="topico-4">
+<section class="mb-12" data-arckhe-topic="modulo-5-3#topico-4" id="topico-4">
 <div class="flex items-center space-x-3 mb-6">
 <span class="w-9 h-9 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
 <h2 class="text-2xl font-bold">O meio é a mensagem (McLuhan)</h2>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-4" data-inema-block="m5-3-t4-p1">Bruzzo incorpora a tese central de Marshall McLuhan (1911-1980): a tecnologia não é apenas ferramenta neutra que transmite conteúdo. Cada tecnologia é um sistema simbólico que reestrutura a percepção, o pensamento e as relações sociais. "O meio é a mensagem" significa que o formato da mídia transforma o modo como pensamos, independentemente do conteúdo que carrega. A imprensa não apenas distribuiu livros: criou o indivíduo moderno, o pensamento linear, o nacionalismo.</p>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-3-t4-p2">Aplicando McLuhan à era da IA, Bruzzo argumenta que o meio algorítmico não é neutro. Quando a cultura passa a ser mediada por algoritmos de recomendação, a própria estrutura do que é pensável se altera. O algoritmo não decide apenas o que vemos: decide os limites do que podemos imaginar. Se a IA generativa se torna o meio dominante de produção cultural, a "mensagem" implícita é: cultura é recombinação estatística, criação é otimização de padrões, imaginação é interpolação sofisticada.</p>
+<p class="text-neutral-300 leading-relaxed mb-4" data-arckhe-block="m5-3-t4-p1">Bruzzo incorpora a tese central de Marshall McLuhan (1911-1980): a tecnologia não é apenas ferramenta neutra que transmite conteúdo. Cada tecnologia é um sistema simbólico que reestrutura a percepção, o pensamento e as relações sociais. "O meio é a mensagem" significa que o formato da mídia transforma o modo como pensamos, independentemente do conteúdo que carrega. A imprensa não apenas distribuiu livros: criou o indivíduo moderno, o pensamento linear, o nacionalismo.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-arckhe-block="m5-3-t4-p2">Aplicando McLuhan à era da IA, Bruzzo argumenta que o meio algorítmico não é neutro. Quando a cultura passa a ser mediada por algoritmos de recomendação, a própria estrutura do que é pensável se altera. O algoritmo não decide apenas o que vemos: decide os limites do que podemos imaginar. Se a IA generativa se torna o meio dominante de produção cultural, a "mensagem" implícita é: cultura é recombinação estatística, criação é otimização de padrões, imaginação é interpolação sofisticada.</p>
 <!-- Grid ✓/✗ -->
 <div class="grid md:grid-cols-2 gap-4 mb-6">
 <div class="bg-dark-800 border border-dark-700 rounded-xl p-5">
@@ -352,13 +383,13 @@ html:not(.dark) svg[role="img"]{filter:saturate(.82) brightness(.96)}
 </div>
 </section>
 <!-- TÓPICO 5 -->
-<section class="mb-12" data-inema-topic="modulo-5-3#topico-5" id="topico-5">
+<section class="mb-12" data-arckhe-topic="modulo-5-3#topico-5" id="topico-5">
 <div class="flex items-center space-x-3 mb-6">
 <span class="w-9 h-9 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
 <h2 class="text-2xl font-bold">A automação da imaginação</h2>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-4" data-inema-block="m5-3-t5-p1">O argumento mais provocador de Bruzzo diz respeito ao risco de automatizar não apenas tarefas cognitivas, mas a própria imaginação. Em "Seremos Dados", ele escreve: "Conforme as máquinas se tornam mais autônomas, nos tornamos menos necessários. O risco não é sermos superados, mas nos reduzirmos ao funcionamento previsível que as máquinas imitam." A ameaça não é a máquina que pensa como humano, mas o humano que passa a pensar como máquina.</p>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-3-t5-p2">Quando delegamos a produção de textos, imagens, música e código à IA, não estamos apenas economizando tempo. Estamos gradualmente atrofiando as faculdades que produziam esses artefatos: a paciência da escrita, a frustração do rascunho, o tédio fértil do ócio criativo, o erro produtivo. A cada prompt que substituiu um parágrafo pensado, algo se perde que não é eficiência: é exercício de uma faculdade que só existe quando praticada.</p>
+<p class="text-neutral-300 leading-relaxed mb-4" data-arckhe-block="m5-3-t5-p1">O argumento mais provocador de Bruzzo diz respeito ao risco de automatizar não apenas tarefas cognitivas, mas a própria imaginação. Em "Seremos Dados", ele escreve: "Conforme as máquinas se tornam mais autônomas, nos tornamos menos necessários. O risco não é sermos superados, mas nos reduzirmos ao funcionamento previsível que as máquinas imitam." A ameaça não é a máquina que pensa como humano, mas o humano que passa a pensar como máquina.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-arckhe-block="m5-3-t5-p2">Quando delegamos a produção de textos, imagens, música e código à IA, não estamos apenas economizando tempo. Estamos gradualmente atrofiando as faculdades que produziam esses artefatos: a paciência da escrita, a frustração do rascunho, o tédio fértil do ócio criativo, o erro produtivo. A cada prompt que substituiu um parágrafo pensado, algo se perde que não é eficiência: é exercício de uma faculdade que só existe quando praticada.</p>
 <!-- Alert box -->
 <div class="bg-red-500/10 border border-red-500/30 rounded-xl p-5 mb-6">
 <p class="text-red-400 font-semibold text-sm mb-1">Alerta de Bruzzo</p>
@@ -410,13 +441,13 @@ html:not(.dark) svg[role="img"]{filter:saturate(.82) brightness(.96)}
 </div>
 </section>
 <!-- TÓPICO 6 -->
-<section class="mb-12" data-inema-topic="modulo-5-3#topico-6" id="topico-6">
+<section class="mb-12" data-arckhe-topic="modulo-5-3#topico-6" id="topico-6">
 <div class="flex items-center space-x-3 mb-6">
 <span class="w-9 h-9 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
 <h2 class="text-2xl font-bold">Inutilidade produtiva: arte como resistência</h2>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-4" data-inema-block="m5-3-t6-p1">Se o risco central é a redução do humano ao previsível e otimizável, a resistência proposta por Bruzzo é deliberadamente contraintuitiva: a inutilidade. Arte sem finalidade comercial. Ócio sem produtividade. Escrita sem audiência. Jogo sem gamificação. Contemplação sem app de meditação. Não como luxo, mas como ato de resistência contra a colonização total da experiência pela lógica da eficiência.</p>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-3-t6-p2">Bruzzo chama isso de "inutilidade produtiva", paradoxo deliberado. O que é "inútil" do ponto de vista da otimização é exatamente o que preserva o humano como ser irredutível a dados. Quando alguém escreve um poema que ninguém vai ler, pinta um quadro que não vai vender, ou pensa um pensamento sem aplicação prática, está exercendo a faculdade que nenhuma IA possui: criar sem função, imaginar sem prompt, existir sem otimização.</p>
+<p class="text-neutral-300 leading-relaxed mb-4" data-arckhe-block="m5-3-t6-p1">Se o risco central é a redução do humano ao previsível e otimizável, a resistência proposta por Bruzzo é deliberadamente contraintuitiva: a inutilidade. Arte sem finalidade comercial. Ócio sem produtividade. Escrita sem audiência. Jogo sem gamificação. Contemplação sem app de meditação. Não como luxo, mas como ato de resistência contra a colonização total da experiência pela lógica da eficiência.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-arckhe-block="m5-3-t6-p2">Bruzzo chama isso de "inutilidade produtiva", paradoxo deliberado. O que é "inútil" do ponto de vista da otimização é exatamente o que preserva o humano como ser irredutível a dados. Quando alguém escreve um poema que ninguém vai ler, pinta um quadro que não vai vender, ou pensa um pensamento sem aplicação prática, está exercendo a faculdade que nenhuma IA possui: criar sem função, imaginar sem prompt, existir sem otimização.</p>
 <!-- Grid ✓/✗ -->
 <div class="grid md:grid-cols-2 gap-4 mb-6">
 <div class="bg-dark-800 border border-dark-700 rounded-xl p-5">
@@ -488,14 +519,14 @@ html:not(.dark) svg[role="img"]{filter:saturate(.82) brightness(.96)}
 </main>
 <footer class="border-t border-dark-700 py-8">
 <div class="max-w-7xl mx-auto px-4 text-center text-sm text-neutral-500">
-<a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ</a> · Mente, Poder e Máquina · 2026
+<a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> · Mente, Poder e Máquina · 2026
   </div>
 </footer>
 <script>
-function toggleTheme(){var h=document.documentElement;h.classList.toggle('dark');var d=h.classList.contains('dark');localStorage.setItem('theme',d?'dark':'light');h.style.colorScheme=d?'dark':'light';try{var p=JSON.parse(localStorage.getItem('inema.prefs')||'{}');p.theme=d?'inema-dark':'claro';localStorage.setItem('inema.prefs',JSON.stringify(p))}catch(e){}}
+function toggleTheme(){var h=document.documentElement;h.classList.toggle('dark');var d=h.classList.contains('dark');localStorage.setItem('theme',d?'dark':'light');h.style.colorScheme=d?'dark':'light';try{var p=JSON.parse(localStorage.getItem('arckhe.prefs')||'{}');p.theme=d?'arckhe-dark':'claro';localStorage.setItem('arckhe.prefs',JSON.stringify(p))}catch(e){}}
 function toggleTopic(btn){var exp=btn.nextElementSibling;exp.classList.toggle('active');btn.setAttribute('aria-expanded',exp.classList.contains('active'))}
 </script>
 <script src="../../assets/learn.js"></script>
-<script>if(window.INEMA&&typeof window.INEMA.init==='function')window.INEMA.init();</script>
+<script>if(window.ARCKHÉ&&typeof window.ARCKHÉ.init==='function')window.ARCKHÉ.init();</script>
 </body>
 </html>

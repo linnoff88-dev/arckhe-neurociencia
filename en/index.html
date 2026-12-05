@@ -1,21 +1,52 @@
 <!DOCTYPE html>
 
 <html class="dark" lang="en">
-<head>
+<head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="neurociencia-comportamento" name="inema-course"/>
+<meta content="neurociencia-comportamento" name="arckhe-course"/>
 <title>Mind, Power, and Machine — ARCKHÉ</title>
 <!-- Anti-FOUC (PRIMEIRO, antes de tudo) -->
 <script>
 (function () {
   try {
     var html = document.documentElement;
-    var DEF = { theme: 'inema-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
+    var DEF = { theme: 'arckhe-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
     function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
     var p = clone(DEF);
     try {
-      var raw = localStorage.getItem('inema.prefs');
+      var raw = localStorage.getItem('arckhe.prefs');
       if (raw) {
         var parsed = JSON.parse(raw);
         if (parsed && typeof parsed === 'object') {
@@ -24,17 +55,17 @@
       } else {
         var legacy = localStorage.getItem('theme');
         if (legacy === 'light') p.theme = 'claro';
-        else if (legacy === 'dark') p.theme = 'inema-dark';
+        else if (legacy === 'dark') p.theme = 'arckhe-dark';
       }
     } catch (e) { p = clone(DEF); }
     var THEMES = {
-      'inema-dark': { dark: true, attr: null, cs: 'dark' },
+      'arckhe-dark': { dark: true, attr: null, cs: 'dark' },
       'claro': { dark: false, attr: null, cs: 'light' },
       'sepia': { dark: false, attr: 'sepia', cs: 'light' },
       'foco': { dark: null, attr: 'foco', cs: null },
       'contraste': { dark: true, attr: 'contraste', cs: 'dark' }
     };
-    var t = THEMES[p.theme] || THEMES['inema-dark'];
+    var t = THEMES[p.theme] || THEMES['arckhe-dark'];
     if (t.dark === true) html.classList.add('dark');
     else if (t.dark === false) html.classList.remove('dark');
     if (t.attr) html.setAttribute('data-theme', t.attr);
@@ -44,7 +75,7 @@
     html.setAttribute('data-accent', p.accent || 'emerald');
     var s = html.style;
     var scale = (+p.fontScale || 100);
-    s.setProperty('--inema-font-scale', (scale / 100).toString());
+    s.setProperty('--arckhe-font-scale', (scale / 100).toString());
     s.setProperty('font-size', scale + '%');
     s.setProperty('--measure', (+p.lineWidth || 68) + 'ch');
     s.setProperty('--lh-body', (+p.leading || 1.7).toString());
@@ -74,9 +105,9 @@ tailwind.config = {
   }
 }
 </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"/>
 <!-- Manifesto do curso -->
-<script data-inema-manifest="" type="application/json">
+<script data-arckhe-manifest="" type="application/json">
 {
   "course": "neurociencia-comportamento",
   "tracks": [
@@ -187,9 +218,9 @@ tailwind.config = {
   /* Dark mode bordas suavizadas */
   .dark .border-dark-600 { border-color: #374151; }
   .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-</style>
+/* arckhe-reading-controls */html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style>
 <link href="https://linnoff88-dev.github.io/arckhe-neurociencia-comportamento/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-neurociencia-comportamento/en/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-neurociencia-comportamento/es/" hreflang="es" rel="alternate"/></head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="./" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">EN</a><a href="../es/" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
+<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="arckhe-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="./" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#6C67BD">EN</a><a href="../es/" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
 <!-- NAV -->
 <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur border-b border-dark-700">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -230,7 +261,7 @@ tailwind.config = {
 <svg aria-label="Diagram: from perception to decision, through biases, emotion, and social context" class="w-full h-auto" role="img" viewbox="0 0 800 280">
 <defs>
 <filter id="glow"><fegaussianblur result="blur" stddeviation="3"></fegaussianblur><femerge><femergenode in="blur"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
-<lineargradient id="g1" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#34d399"></stop><stop offset="100%" stop-color="#38bdf8"></stop></lineargradient>
+<lineargradient id="g1" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#34d399"></stop><stop offset="100%" stop-color="#697B93"></stop></lineargradient>
 </defs>
 <!-- Grid de fundo -->
 <pattern height="40" id="gridH" patternunits="userSpaceOnUse" width="40"><path d="M 40 0 L 0 0 0 40" fill="none" opacity="0.3" stroke="#374151" stroke-width="0.5"></path></pattern>
@@ -240,14 +271,14 @@ tailwind.config = {
 <circle cx="280" cy="80" fill="#1e1b4b" r="32" stroke="#818cf8" stroke-width="2"></circle><text fill="#818cf8" font-size="10" font-weight="700" text-anchor="middle" x="280" y="76">BIASES</text><text fill="#a5b4fc" font-size="9" text-anchor="middle" x="280" y="92">cognitive</text>
 <circle cx="280" cy="200" fill="#4c1d95" r="32" stroke="#a78bfa" stroke-width="2"></circle><text fill="#a78bfa" font-size="10" font-weight="700" text-anchor="middle" x="280" y="196">EMOTION</text><text fill="#c4b5fd" font-size="9" text-anchor="middle" x="280" y="212">amygdala</text>
 <circle cx="460" cy="140" fill="#1e3a5f" filter="url(#glow)" r="38" stroke="#60a5fa" stroke-width="2"></circle><text fill="#60a5fa" font-size="11" font-weight="700" text-anchor="middle" x="460" y="135">JUDGMENT</text><text fill="#93c5fd" font-size="9" text-anchor="middle" x="460" y="152">System 2</text>
-<circle cx="640" cy="80" fill="#78350f" r="32" stroke="#fbbf24" stroke-width="2"></circle><text fill="#fbbf24" font-size="10" font-weight="700" text-anchor="middle" x="640" y="76">SOCIAL</text><text fill="#fde68a" font-size="9" text-anchor="middle" x="640" y="92">compliance</text>
+<circle cx="640" cy="80" fill="#78350f" r="32" stroke="#AA85B1" stroke-width="2"></circle><text fill="#AA85B1" font-size="10" font-weight="700" text-anchor="middle" x="640" y="76">SOCIAL</text><text fill="#fde68a" font-size="9" text-anchor="middle" x="640" y="92">compliance</text>
 <circle cx="640" cy="200" fill="#831843" r="32" stroke="#f472b6" stroke-width="2"></circle><text fill="#f472b6" font-size="10" font-weight="700" text-anchor="middle" x="640" y="196">AI</text><text fill="#f9a8d4" font-size="9" text-anchor="middle" x="640" y="212">algorithmic</text>
 <!-- Setas -->
 <line opacity="0.6" stroke="url(#g1)" stroke-width="1.5" x1="138" x2="248" y1="125" y2="90"></line>
 <line opacity="0.6" stroke="url(#g1)" stroke-width="1.5" x1="138" x2="248" y1="155" y2="190"></line>
 <line opacity="0.6" stroke="#60a5fa" stroke-width="1.5" x1="312" x2="422" y1="90" y2="130"></line>
 <line opacity="0.6" stroke="#a78bfa" stroke-width="1.5" x1="312" x2="422" y1="190" y2="150"></line>
-<line opacity="0.6" stroke="#fbbf24" stroke-width="1.5" x1="498" x2="608" y1="125" y2="90"></line>
+<line opacity="0.6" stroke="#AA85B1" stroke-width="1.5" x1="498" x2="608" y1="125" y2="90"></line>
 <line opacity="0.6" stroke="#f472b6" stroke-width="1.5" x1="498" x2="608" y1="155" y2="190"></line>
 <!-- Label central -->
 <rect fill="#1f2937" height="24" rx="12" stroke="#4b5563" stroke-width="1" width="120" x="340" y="245"></rect><text fill="#9ca3af" font-size="10" font-weight="600" text-anchor="middle" x="400" y="261">DECISION</text>
@@ -255,7 +286,7 @@ tailwind.config = {
 </div>
 <div class="flex justify-start space-x-3">
 <a class="bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 px-6 py-3 rounded-lg font-semibold hover:bg-emerald-500/30 transition-colors" href="curso/trilha1/index.html">Start Track 1 →</a>
-<button class="bg-dark-700 border border-dark-600 text-neutral-300 px-6 py-3 rounded-lg font-semibold hover:bg-dark-600 transition-colors" onclick="if(window.INEMA)INEMA.openJourney()">📊 My Journey</button>
+<button class="bg-dark-700 border border-dark-600 text-neutral-300 px-6 py-3 rounded-lg font-semibold hover:bg-dark-600 transition-colors" onclick="if(window.ARCKHÉ)ARCKHÉ.openJourney()">📊 My Journey</button>
 </div>
 </section>
 <!-- GRADE DE TRILHAS -->
@@ -263,7 +294,7 @@ tailwind.config = {
 <h2 class="text-2xl font-bold mb-8">6 Learning Paths</h2>
 <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
 <!-- T1 -->
-<a class="group block bg-dark-800 border border-dark-700 rounded-xl p-6 hover:bg-emerald-500/10 hover:border-emerald-500/30 transition-all" data-inema-track="1" href="curso/trilha1/index.html">
+<a class="group block bg-dark-800 border border-dark-700 rounded-xl p-6 hover:bg-emerald-500/10 hover:border-emerald-500/30 transition-all" data-arckhe-track="1" href="curso/trilha1/index.html">
 <div class="flex items-center space-x-3 mb-4">
 <span class="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center text-xl">🧠</span>
 <div>
@@ -275,7 +306,7 @@ tailwind.config = {
 <span class="text-emerald-400 text-sm font-medium">4 modules →</span>
 </a>
 <!-- T2 -->
-<a class="group block bg-dark-800 border border-dark-700 rounded-xl p-6 hover:bg-blue-500/10 hover:border-blue-500/30 transition-all" data-inema-track="2" href="curso/trilha2/index.html">
+<a class="group block bg-dark-800 border border-dark-700 rounded-xl p-6 hover:bg-blue-500/10 hover:border-blue-500/30 transition-all" data-arckhe-track="2" href="curso/trilha2/index.html">
 <div class="flex items-center space-x-3 mb-4">
 <span class="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center text-xl">👥</span>
 <div>
@@ -287,7 +318,7 @@ tailwind.config = {
 <span class="text-blue-400 text-sm font-medium">3 modules →</span>
 </a>
 <!-- T3 -->
-<a class="group block bg-dark-800 border border-dark-700 rounded-xl p-6 hover:bg-purple-500/10 hover:border-purple-500/30 transition-all" data-inema-track="3" href="curso/trilha3/index.html">
+<a class="group block bg-dark-800 border border-dark-700 rounded-xl p-6 hover:bg-purple-500/10 hover:border-purple-500/30 transition-all" data-arckhe-track="3" href="curso/trilha3/index.html">
 <div class="flex items-center space-x-3 mb-4">
 <span class="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center text-xl">⚡</span>
 <div>
@@ -299,7 +330,7 @@ tailwind.config = {
 <span class="text-purple-400 text-sm font-medium">3 modules →</span>
 </a>
 <!-- T4 -->
-<a class="group block bg-dark-800 border border-dark-700 rounded-xl p-6 hover:bg-amber-500/10 hover:border-amber-500/30 transition-all" data-inema-track="4" href="curso/trilha4/index.html">
+<a class="group block bg-dark-800 border border-dark-700 rounded-xl p-6 hover:bg-amber-500/10 hover:border-amber-500/30 transition-all" data-arckhe-track="4" href="curso/trilha4/index.html">
 <div class="flex items-center space-x-3 mb-4">
 <span class="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center text-xl">💰</span>
 <div>
@@ -311,7 +342,7 @@ tailwind.config = {
 <span class="text-amber-400 text-sm font-medium">3 modules →</span>
 </a>
 <!-- T5 -->
-<a class="group block bg-dark-800 border border-dark-700 rounded-xl p-6 hover:bg-teal-500/10 hover:border-teal-500/30 transition-all" data-inema-track="5" href="curso/trilha5/index.html">
+<a class="group block bg-dark-800 border border-dark-700 rounded-xl p-6 hover:bg-teal-500/10 hover:border-teal-500/30 transition-all" data-arckhe-track="5" href="curso/trilha5/index.html">
 <div class="flex items-center space-x-3 mb-4">
 <span class="w-10 h-10 rounded-xl bg-teal-500/20 flex items-center justify-center text-xl">🔮</span>
 <div>
@@ -323,7 +354,7 @@ tailwind.config = {
 <span class="text-teal-400 text-sm font-medium">3 modules →</span>
 </a>
 <!-- T6 -->
-<a class="group block bg-dark-800 border border-dark-700 rounded-xl p-6 hover:bg-rose-500/10 hover:border-rose-500/30 transition-all" data-inema-track="6" href="curso/trilha6/index.html">
+<a class="group block bg-dark-800 border border-dark-700 rounded-xl p-6 hover:bg-rose-500/10 hover:border-rose-500/30 transition-all" data-arckhe-track="6" href="curso/trilha6/index.html">
 <div class="flex items-center space-x-3 mb-4">
 <span class="w-10 h-10 rounded-xl bg-rose-500/20 flex items-center justify-center text-xl">🤖</span>
 <div>
@@ -395,11 +426,11 @@ tailwind.config = {
 <!-- FOOTER -->
 <footer class="border-t border-dark-700 py-8">
 <div class="max-w-7xl mx-auto px-4 text-center text-sm text-neutral-500">
-<a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ</a> · Mind, Power and Machine · 2026
+<a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> · Mind, Power and Machine · 2026
   </div>
-<!-- inema-backlink:v1 -->
-<p style="display:block;width:100%;text-align:center;font-size:.85rem;margin:.75rem 0 0;opacity:.85"><a href="https://www.inema.club/cursos/192-mente-poder-e-maquina-neurociencia-vieses-e-comportamento/" style="color:inherit;text-decoration:underline">Full course details on ARCKHÉ</a> · <a href="https://www.inema.club/aprender-inteligencia-artificial/" style="color:inherit;text-decoration:underline">Guide: how to learn artificial intelligence</a></p>
-<!-- /inema-backlink:v1 -->
+<!-- arckhe-backlink:v1 -->
+<p style="display:block;width:100%;text-align:center;font-size:.85rem;margin:.75rem 0 0;opacity:.85"><a href="https://linnoff88-dev.github.io/arckhe-neurociencia/" style="color:inherit;text-decoration:underline">Full course details on Arckhé</a> · <a href="https://linnoff88-dev.github.io/arckhe-neurociencia/" style="color:inherit;text-decoration:underline">Guide: how to learn artificial intelligence</a></p>
+<!-- /arckhe-backlink:v1 -->
 </footer>
 <!-- JS base (tema v1) -->
 <script>
@@ -411,17 +442,17 @@ function toggleTheme() {
   html.style.colorScheme = isDark ? 'dark' : 'light';
   // sync com prefs v2
   try {
-    var p = JSON.parse(localStorage.getItem('inema.prefs') || '{}');
-    p.theme = isDark ? 'inema-dark' : 'claro';
-    localStorage.setItem('inema.prefs', JSON.stringify(p));
+    var p = JSON.parse(localStorage.getItem('arckhe.prefs') || '{}');
+    p.theme = isDark ? 'arckhe-dark' : 'claro';
+    localStorage.setItem('arckhe.prefs', JSON.stringify(p));
   } catch(e){}
 }
 </script>
 <!-- Learn layer -->
 <script src="../assets/learn.js"></script>
 <script>
-  if (window.INEMA && typeof window.INEMA.init === 'function') {
-    window.INEMA.init();
+  if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') {
+    window.ARCKHÉ.init();
   }
 </script>
 </body>
